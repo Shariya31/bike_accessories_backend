@@ -14,6 +14,7 @@ import productRoutes from './routes/product.js'
 import productVariantRoutes from './routes/product-variant.js'
 import couponRoutes from './routes/coupon.js'
 import customerRoutes from './routes/customers.js'
+import reviewRoutes from './routes/review.js'
 
 config({
     path: "./.env"
@@ -45,6 +46,7 @@ app.use('/api/v1/product', productRoutes);
 app.use('/api/v1/product-variant', productVariantRoutes);
 app.use('/api/v1/coupon', couponRoutes);
 app.use('/api/v1/customers', customerRoutes);
+app.use('/api/v1/reviews', reviewRoutes)
 
 app.use(errorMiddleware);
 

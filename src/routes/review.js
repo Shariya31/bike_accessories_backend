@@ -6,7 +6,7 @@ import { deleteReview, exportReview, getAllReviews, updateReviewsStatus } from '
 
 
 const router = express();
-router.get('/', getAllReviews)
+router.get('/', isAuthenticated, isAuthorized(ROLES.ADMIN), getAllReviews)
 router.delete('/delete', isAuthenticated, isAuthorized(ROLES.ADMIN), deleteReview)
 router.put('/update-status', isAuthenticated, isAuthorized(ROLES.ADMIN), updateReviewsStatus);
 router.get('/export', isAuthenticated, isAuthorized(ROLES.ADMIN), exportReview)
